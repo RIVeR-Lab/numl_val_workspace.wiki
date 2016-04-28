@@ -48,3 +48,22 @@ catkin_make
 then add the line to the end of your .bashrc, AFTER the .bash_nasa_val stuff
 
 source ~/numl_val_ws/devel/setup.bash
+
+### Simulator
+Gazebo is not yet supported, so you need to use IHMC's in house simulator called SCS
+
+Download Eclipse MARS for Java developers
+http://www.eclipse.org/downloads/packages/release/Mars/2
+
+git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
+
+Open eclipse, file -> import -> gradle project -> select the ihmc-open-robotics-software folder as root directory, it should then import and build ~50 projects.
+
+### Running SCS
+You can either run SCS from eclipse, or you can run from a lunch file. 
+To run from eclipse just 
+ctr+shift+r -> ValkyrieROSAPISimulator.java
+run as
+Note that it requires a roscore to be running in the background already, or you will not have rostopics.
+
+To run from command line roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
