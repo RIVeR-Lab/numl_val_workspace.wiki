@@ -37,7 +37,7 @@ catkin_init_workspace
 
 git clone git@github.com:RIVeR-Lab/numl_val_workspace.git
 
-cd numl_val_workspace
+cd numl_catkin_workspace
 
 vcs import --input full_workstation.yaml ..
 
@@ -47,7 +47,7 @@ catkin_make
 
 then add the line to the end of your .bashrc, AFTER the .bash_nasa_val stuff
 
-source ~/numl_val_ws/devel/setup.bash
+source ~/numl_catkin_ws/devel/setup.bash
 
 ### Simulator
 Gazebo is not yet supported, so you need to use IHMC's in house simulator called SCS
