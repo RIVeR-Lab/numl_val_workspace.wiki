@@ -10,14 +10,12 @@
 ## Getting started
 
 ### Install NASA valkyrie code
-Go through full instructions located at
-https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Setup-Valkyrie-Developer-Environment
+Go through full instructions located at [NASA-JSC-Robotics Wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Setup-Valkyrie-Developer-Environment).
 
 ### Install IHMC software
-Follow instructions at
-https://github.com/ihmcrobotics/ihmc_workspaces
+Follow instructions at [IHMC_Workspaces Wiki](https://github.com/ihmcrobotics/ihmc_workspaces)
 
-Append to your .bashrc
+Append to your `.bashrc`:
 
 ```console
 source ~/ihmc_catkin_ws/install/setup.bash
@@ -35,7 +33,7 @@ cd ../..
 catkin_make
 ```
 
-Then add the line to the end of your .bashrc, AFTER the .bash_nasa_val stuff
+Then add the line to the end of your `.bashrc`, AFTER the `.bash_nasa_val` stuff:
 
 ```console
 source ~/numl_catkin_ws/devel/setup.bash
@@ -44,8 +42,7 @@ source ~/numl_catkin_ws/devel/setup.bash
 ### Simulator
 Gazebo is not yet supported, so you need to use IHMC's in house simulator called SCS.
 
-Download Eclipse MARS for Java developers
-http://www.eclipse.org/downloads/packages/release/Mars/2
+Download Eclipse MARS for Java developers from the [eclipse download page](http://www.eclipse.org/downloads/packages/release/Mars/2).
 
 ```console
 git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
@@ -56,9 +53,9 @@ Open eclipse, file -> import -> gradle project -> select the ihmc-open-robotics-
 ### Running SCS
 You can either run SCS from eclipse, or you can run from a lunch file. 
 To run from eclipse just 
-`ctr+shift+r` -> ValkyrieROSAPISimulator.java
+`ctr+shift+r -> ValkyrieROSAPISimulator.java`
 run as
-Note that it requires a roscore to be running in the background already, or you will not have rostopics.
+Note that it requires a `roscore` to be running in the background already, or you will not have rostopics.
 
 To run from command line:
 
