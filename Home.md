@@ -1,8 +1,9 @@
 > This page needs editing on the content and format
-> See the following references for guideline on using `Markdown` for editing Wiki's:
->  https://guides.github.com/features/mastering-markdown/
->  https://help.github.com/articles/basic-writing-and-formatting-syntax/
->  https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
+
+> See the following references for guideline on using `Markdown` for editing Wiki's: 
+> [Reference #1](https://guides.github.com/features/mastering-markdown/), 
+> [Reference #2](https://help.github.com/articles/basic-writing-and-formatting-syntax/), and
+> [Reference #3](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 
 ## Repository Guide
 
