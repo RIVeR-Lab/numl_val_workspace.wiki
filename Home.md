@@ -1,3 +1,6 @@
+> This page needs editing on the content and format
+
+
 ## Repository Guide
 * numl_val_workspace    -> contains the wiki and vcs config files for managing the project
 * numl_val_bringup      -> contains launch files for starting valkyrie and related programs
@@ -52,9 +55,9 @@ Open eclipse, file -> import -> gradle project -> select the ihmc-open-robotics-
 
 ### Running SCS
 You can either run SCS from eclipse, or you can run from a lunch file. 
-To run from eclipse just 
-`ctr+shift+r -> ValkyrieROSAPISimulator.java`
-run as
+To run from eclipse just run as
+`ctr+shift+r -> ValkyrieROSAPISimulator.java`.
+
 Note that it requires a `roscore` to be running in the background already, or you will not have rostopics.
 
 To run from command line:
