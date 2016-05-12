@@ -23,12 +23,12 @@ Follow instructions at [IHMC_Workspaces Wiki](https://github.com/ihmcrobotics/ih
 
 Append to your `.bashrc`:
 
-```console
+```bash
 source ~/ihmc_catkin_ws/install/setup.bash
 ```
 
 ### Check out our Code
-```console
+```bash
 mkdir -p numl_val_ws/src
 cd numl_val_ws/src
 catkin_init_workspace
@@ -41,7 +41,7 @@ catkin_make
 
 Then add the line to the end of your `.bashrc`, AFTER the `.bash_nasa_val` stuff:
 
-```console
+```bash
 source ~/numl_catkin_ws/devel/setup.bash
 ```
 
@@ -50,7 +50,7 @@ Gazebo is not yet supported, so you need to use IHMC's in house simulator called
 
 Download Eclipse MARS for Java developers from the [eclipse download page](http://www.eclipse.org/downloads/packages/release/Mars/2).
 
-```console
+```bash
 git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
 ```
 
@@ -65,6 +65,6 @@ Note that it requires a `roscore` to be running in the background already, or yo
 
 To run from command line:
 
-```console
+```bash
 roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 ```
