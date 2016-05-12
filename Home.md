@@ -2,13 +2,16 @@
 
 
 ## Repository Guide
-* numl_val_workspace    -> contains the wiki and vcs config files for managing the project
-* numl_val_bringup      -> contains launch files for starting valkyrie and related programs
-* numl_val_demos        -> Smaller proof of concept and tech demo standalone programs. 
-* numl_val_mobility     -> All Code primarily for Valkyrie walking
-* numl_val_manipulation -> All code primarily for Valkyrie manipulating the arms and grasping
-* numl_val_sensing      -> All code primarily for Valkyrie sensing, such as point cloud mapping
-* numl_val_misc         -> Misc. stuff that while necessary, doesn't have a home in the other repositories, such as drivers.
+
+| Repo Name               | Description |
+| ----------------------- | ----------- |
+| `numl_val_workspace`    | Contains the wiki and vcs config files for managing the project      |
+| `numl_val_bringup`      | Contains launch files for starting valkyrie and related programs     |
+| `numl_val_demos`        | Smaller proof of concept and tech demo standalone programs           |
+| `numl_val_mobility`     | All Code primarily for Valkyrie walking                              |
+| `numl_val_manipulation` | All code primarily for Valkyrie manipulating the arms and grasping   |
+| `numl_val_sensing`      | All code primarily for Valkyrie sensing, such as point cloud mapping |
+| `numl_val_misc`         | Misc. stuff that while necessary, doesn't have a home in the other repositories, such as drivers |
 
 ## Getting started
 
