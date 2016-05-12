@@ -1,18 +1,11 @@
 ## Repository Guide
-numl_val_workspace    -> contains the wiki and vcs config files for managing the project
-
-numl_val_bringup      -> contains launch files for starting valkyrie and related programs
-
-numl_val_demos        -> Smaller proof of concept and tech demo standalone programs. 
-
-numl_val_mobility     -> All Code primarily for Valkyrie walking
-
-numl_val_manipulation -> All code primarily for Valkyrie manipulating the arms and grasping
-
-numl_val_sensing      -> All code primarily for Valkyrie sensing, such as point cloud mapping
-
-numl_val_misc         -> Misc. stuff that while necessary, doesn't have a home in the other repositories, such as drivers.
-
+* numl_val_workspace    -> contains the wiki and vcs config files for managing the project
+* numl_val_bringup      -> contains launch files for starting valkyrie and related programs
+* numl_val_demos        -> Smaller proof of concept and tech demo standalone programs. 
+* numl_val_mobility     -> All Code primarily for Valkyrie walking
+* numl_val_manipulation -> All code primarily for Valkyrie manipulating the arms and grasping
+* numl_val_sensing      -> All code primarily for Valkyrie sensing, such as point cloud mapping
+* numl_val_misc         -> Misc. stuff that while necessary, doesn't have a home in the other repositories, such as drivers.
 
 ## Getting started
 
@@ -26,44 +19,49 @@ https://github.com/ihmcrobotics/ihmc_workspaces
 
 Append to your .bashrc
 
+```console
 source ~/ihmc_catkin_ws/install/setup.bash
+```
 
 ### Check out our Code
+```console
 mkdir -p numl_val_ws/src
-
 cd numl_val_ws/src
-
 catkin_init_workspace
-
 git clone git@github.com:RIVeR-Lab/numl_val_workspace.git
-
 cd numl_catkin_workspace
-
 vcs import --input full_workstation.yaml ..
-
 cd ../..
-
 catkin_make
+```
 
-then add the line to the end of your .bashrc, AFTER the .bash_nasa_val stuff
+Then add the line to the end of your .bashrc, AFTER the .bash_nasa_val stuff
 
+```console
 source ~/numl_catkin_ws/devel/setup.bash
+```
 
 ### Simulator
-Gazebo is not yet supported, so you need to use IHMC's in house simulator called SCS
+Gazebo is not yet supported, so you need to use IHMC's in house simulator called SCS.
 
 Download Eclipse MARS for Java developers
 http://www.eclipse.org/downloads/packages/release/Mars/2
 
+```console
 git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
+```
 
 Open eclipse, file -> import -> gradle project -> select the ihmc-open-robotics-software folder as root directory, it should then import and build ~50 projects.
 
 ### Running SCS
 You can either run SCS from eclipse, or you can run from a lunch file. 
 To run from eclipse just 
-ctr+shift+r -> ValkyrieROSAPISimulator.java
+`ctr+shift+r` -> ValkyrieROSAPISimulator.java
 run as
 Note that it requires a roscore to be running in the background already, or you will not have rostopics.
 
-To run from command line roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
+To run from command line:
+
+```console
+roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
+```
