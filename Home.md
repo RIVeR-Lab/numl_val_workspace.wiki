@@ -43,7 +43,7 @@ cd ..
 catkin_make
 ```
 
-Then add the line to the end of your `.bashrc`, AFTER the `.bash_nasa_val` stuff:
+Then add the line to the end of your `.bashrc`, AFTER the `.bash_nasa_val` and `source ~/ihmc_catkin_ws/install/setup.bash`  stuff:
 
 ```bash
 source ~/numl_catkin_ws/devel/setup.bash
