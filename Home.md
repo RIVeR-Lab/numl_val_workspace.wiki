@@ -33,13 +33,13 @@ source ~/ihmc_catkin_ws/install/setup.bash
 
 ### Check out our Code
 ```bash
-mkdir -p numl_val_ws/src
-cd numl_val_ws/src
-catkin_init_workspace
+cd ~
 git clone git@github.com:RIVeR-Lab/numl_val_workspace.git
-cd numl_catkin_workspace
-vcs import --input full_workstation.yaml ..
-cd ../..
+mkdir -p numl_catkin_ws/src
+cd numl_catkin_ws/src
+catkin_init_workspace
+vcs import < "$HOME"/numl_val_workspace/full_workstation.yaml
+cd ..
 catkin_make
 ```
 
