@@ -38,12 +38,12 @@ git clone git@github.com:RIVeR-Lab/numl_val_workspace.git
 mkdir -p numl_catkin_ws/src
 cd numl_catkin_ws/src
 catkin_init_workspace
-vcs import < "$HOME"/numl_val_workspace/full_workstation.yaml
+vcs import < ~/numl_val_workspace/full_workstation.yaml
 cd ..
 catkin_make
 ```
 
-Then add the line to the end of your `.bashrc`, AFTER the `.bash_nasa_val` and `source ~/ihmc_catkin_ws/install/setup.bash`  stuff:
+Then add the line to the end of your `.bashrc`, AFTER the `.bash_nasa_val` and `source ~/ihmc_catkin_ws/install/setup.bash` stuff:
 
 ```bash
 source ~/numl_catkin_ws/devel/setup.bash
@@ -61,13 +61,13 @@ git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
 Open eclipse, file -> import -> gradle project -> select the ihmc-open-robotics-software folder as root directory, it should then import and build ~50 projects.
 
 ### Running SCS
-You can either run SCS from eclipse, or you can run from a lunch file. 
-To run from eclipse just run as
-`ctr+shift+r -> ValkyrieROSAPISimulator.java`.
+You can either run SCS from its source code in eclipse, or from the associated launch file: 
+
+* To run from eclipse just run as `ctr+shift+r -> ValkyrieROSAPISimulator.java`.
 
 Note that it requires a `roscore` to be running in the background already, or you will not have rostopics.
 
-To run from command line:
+* To run from command line:
 
 ```bash
 roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
