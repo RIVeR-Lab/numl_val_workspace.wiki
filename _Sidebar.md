@@ -1,3 +1,4 @@
 [[Home]]
-* Getting Up and Running
-  * [[Getting Started]]
+
+**Getting Up and Running**
+* [[Getting Started]]
