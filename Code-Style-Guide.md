@@ -27,7 +27,7 @@ Namespaces       | under_scored   | valkyrie_sensor
 
 # Specifics for Python
 
-Follow ROS's [PyStyleGuide](http://wiki.ros.org/PyStyleGuide) (except for the naming convention, follow the C++ guide for that), which will tell you to follow the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/#maximum-line-length).
+Follow ROS's [PyStyleGuide](http://wiki.ros.org/PyStyleGuide) (except for the naming convention, follow the C++ guide for that), which will tell you to follow the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/).
 
 #### Highlights:
 * Use spaces instead of tabs (many IDEs/text editors will automatically convert tabs to spaces for you)
