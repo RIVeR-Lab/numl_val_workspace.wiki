@@ -6,21 +6,23 @@ You must have ROS Indigo installed (if you don't, the installation guide can be 
 
 Also, this guide assumes you are running Ubuntu 14.04.
 
-## Install NASA Valkyrie code
+## Install NASA Valkyrie Code
 
-Before installing the NASA Valkyrie code, please note that you **DO NOT** need to install anything in the "NASA Debians" section so skip over it. You also **DO NOT** need to add the Vanguard user so you can skip the following commands located in the "Setup and User Groups" section:
+Before installing NASA's Valkyrie code, please note that you **DO NOT** need to install anything in the "NASA Debians" section so skip over it. You also **DO NOT** need to add the Vanguard user so you can skip the following commands located in the "Setup and User Groups" section:
 ```bash
 sudo adduser vanguard
 sudo usermod -a -G sudo vanguard
 sudo usermod -a -G ros vanguard
 ```
 
-Okay with that in mind, follow the instructions located at [NASA-JSC-Robotics Wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Setup-Valkyrie-Developer-Environment).
+Also, when you get to the "Download Code" section, you are going to want the "Developer or Testbed Workspace".
+
+Okay with all of that in mind, follow the instructions located at [NASA-JSC-Robotics Wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Setup-Valkyrie-Developer-Environment).
 
 * Having problems? Make sure to check out the "Troubleshooting" section located [here](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Valkyrie-Source-Code) for common problems.
 
 
-## Install IHMC software
+## Install IHMC Software
 Follow the instructions at [IHMC_Workspaces README](https://github.com/ihmcrobotics/ihmc_workspaces)
 
 Add to the end of your `.bashrc` **AFTER** the `.bash_nasa_val` stuff:
@@ -67,13 +69,13 @@ Then run `ValkyrieROSAPISimulator.java` from Eclipse.
 * Note that it requires a `roscore` to already be running in the background before running the simulator. If you fail to do this, you will not have ROS topics.
 
 # Running Code
-If everything was installed and sourced properly, excuting code can be accomplished using rosrun, i.e.
+If everything was installed and sourced properly, executing code can be accomplished using rosrun, i.e.
 ```bash
 rosrun [package_name] [node_name]
 ```
 To test everything out, try out one of the demos in the python_tutorials package, such as:
 ```bash
-rosrun python_tutorials valkyrkie_demo
+rosrun numl_val_demo_tutorials valkyrie_demo
 ```
 
 ***
