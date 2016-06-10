@@ -3,7 +3,7 @@
 **Getting Up and Running**
 * [[Learning the Basics]]
 * [[Getting Started/Installation Guide]]
-* [[What's more]]
+* [[Other Helpful Links]]
 
 **Code Organization/Style**
 * [[Code Style Guide]]
