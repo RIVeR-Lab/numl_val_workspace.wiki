@@ -5,5 +5,5 @@
 * [[Getting Started]]
 * [[What's more]]
 
-**Code Organization/Style
+**Code Organization/Style**
 * [[Code Style Guide]]
