@@ -2,7 +2,7 @@
 
 **Getting Up and Running**
 * [[Learning the Basics]]
-* [[Getting Started]]
+* [[Getting Started/Installation Guide]]
 * [[What's more]]
 
 **Code Organization/Style**
