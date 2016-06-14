@@ -79,4 +79,4 @@ rosrun numl_val_demo_tutorials valkyrie_demo
 ```
 
 ***
-Next...
+Next, check out the [[Code Style Guide]] and the [[Repository and Code Organization]] before you start writing code!
