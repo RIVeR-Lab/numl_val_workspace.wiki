@@ -1,0 +1,22 @@
+# Repository Organization
+![](https://github.com/RIVeR-Lab/numl_val_workspace/blob/master/images/Valkyrie_Repository_Organization.png)
+
+To install all the above repositories, follow the instructions found [here](https://github.com/RIVeR-Lab/numl_val_workspace).
+
+# Code Organization
+New ROS packages should go inside the appropriate repository. All packages should have a README.md giving a brief overview of the package and any instructions necessary to use the package.
+
+Additionally, packages should follow the folder structure below:
+
+Directory/File   | Contains   
+:----------------|:---------------
+`/src`           | Folder with source files (i.e. .cpp files)  
+`/scripts`       | Folder with executable scripts (i.e. .py files)
+`/include`       | Folder with C++ header files
+`/launch`        | Folder with ROS launch files
+`/msg`           | Folder with ROS msg files
+`/srv`           | Folder with ROS srv files
+`CMakeLists.txt` | Cmake build file
+`package.xml`    | Required ROS file
+`README.md`      | File to explain package
+
