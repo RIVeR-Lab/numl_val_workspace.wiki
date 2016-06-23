@@ -4,7 +4,7 @@
 To install all the above repositories, follow the instructions found [here](https://github.com/RIVeR-Lab/numl_val_workspace).
 
 # Code Organization
-New ROS packages should go inside the appropriate repository. Package names should all be prefaced with their repository name (i.e. all packages inside the `numl_val_demo` repository should be named numl_val_demo_[package_name_here]). All packages should have a README.md giving a brief overview of the package and any instructions necessary to use the package.
+New ROS packages should go inside the appropriate repository. Package names should all be prefaced with their repository name (i.e. all packages inside the `numl_val_demo` repository should be named "numl_val_demo_[package_name_here]"). All packages should have a README.md giving a brief overview of the package and any instructions necessary to use the package.
 
 Additionally, packages should follow the folder structure below:
 
