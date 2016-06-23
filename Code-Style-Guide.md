@@ -9,21 +9,21 @@ For both Python and C++ follow the [ROS C++ Style Guide](http://wiki.ros.org/Cpp
 
 #### Highlights:
 
-Resource         | Style          | Example
-:----------------|:---------------|:----------
-ROS Packages     | under_scored   | laser_viewer
-ROS Topics       | under_scored   | laser_scan
-ROS Messages     | CamelCased     | LaserScan.msg
-ROS Nodes        | under_scored   | *should be the same name as the file name
-Files            | under_scored   | running_hokuyo_laser(.cpp, .h, or, .py)
-Classes          | CamelCased     | HokuyoLaser
-Function/Methods | camelCased     | processingLaserData
-Variables        | under_scored   | current_laser_scan
-Constants        | ALL_CAPITALS   | ZERO_VECTOR
-Global Variables | g_under_scored | g_seriously_dont_use_global_variables
-Namespaces       | under_scored   | valkyrie_sensor
+Resource         | Style                          | Example
+:----------------|:-------------------------------|:----------
+ROS Packages     | (repository_name)_under_scored | numl_val_demo_laser_viewer
+ROS Topics       | under_scored                   | laser_scan
+ROS Messages     | CamelCased                     | LaserScan.msg
+ROS Nodes        | under_scored                   | *should be the same name as the file name
+Files            | under_scored                   | running_hokuyo_laser(.cpp, .h, or, .py)
+Classes          | CamelCased                     | HokuyoLaser
+Function/Methods | camelCased                     | processingLaserData
+Variables        | under_scored                   | current_laser_scan
+Constants        | ALL_CAPITALS                   | ZERO_VECTOR
+Global Variables | g_under_scored                 | g_seriously_dont_use_global_variables
+Namespaces       | under_scored                   | valkyrie_sensor
 
-
+* Note: Package names should all be prefaced with their repository name (i.e. all packages inside the `numl_val_demo` repository should be named "numl_val_demo_[package_name_here]")
 
 # Specifics for Python
 
