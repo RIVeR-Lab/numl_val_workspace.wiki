@@ -44,25 +44,47 @@ source ~/numl_catkin_ws/devel/setup.bash
 # Running the Simulator
 Gazebo is not yet supported, so you will need to use IHMC's in-house simulator called SCS.
 
-There are two ways to accomplish this, either running from the associated launch file (easiest) or by downloading and running from the source code in Eclipse.
+There are two ways to accomplish this, either running from the associated launch file or by running from the source code in Eclipse. Currently, for either method, you must first download the source code before being able to run the simulator with the current API.
+
+## Downloading the Source Code
+
+Create an Eclipse workspace directory and then download the source code:
+```bash
+$ cd
+$ mkdir ihmc_eclipse_ws
+$ cd ihmc_eclipse_ws
+$ git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
+```
+
 
 ## Running from Launch File
 
+Due to the new API change, before running from a launch file, you must change the launch file to run from the SCS source code.  
+Navigate to `~/ihmc_catkin_ws/src/ihmc_valkyrie_ros/launch` and open up the file `ihmc_valkyrie_scs.launch`  
+Inside the file change the default value of the "use_local_build" to true (i.e. the line should read `<arg name="use_local_build" default="true" />`)
+
+Then export the ihmc source location in your .bashrc:
 ```bash
-roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
+$ echo 'export IHMC_SOURCE_LOCATION=~/ihmc_eclipse_ws/ihmc-open-robotics-software/' >> ~/.bashrc
+```
+
+Next, make the ihmc catkin workspace
+```bash
+$ cd ihmc_catkin_ws
+$ catkin_make install
+```
+
+Finally, to run the simulator:
+```bash
+$ roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 ```
 
 ## Running from Source Code
 
-First you'll need to download Eclipse MARS for Java developers, which can be found [here](http://www.eclipse.org/downloads/packages/release/Mars/2).
+To run the code from source, you'll need the Eclipse IDE for Java developers (many have been successfully running with Mars 2, but newer versions should work as well). The Mars 2 release can be found [here](http://www.eclipse.org/downloads/packages/release/Mars/2) though.
 
-Then download the source code:
-
-```bash
-git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
-```
-
-Next, open Eclipse, go to `file -> import -> gradle project`, and select the ihmc-open-robotics-software folder as the root directory, it should then import and build ~50 projects.
+Next, open Eclipse and when prompted, set the `ihmc_eclipse_ws` as your workspace.
+Then go to `file -> import -> gradle -> gradle project`. The gradle wizard should appear and click through until you are asked for 'Project root directory', which you should set to the `ihmc-open-robotics-software` folder. Finish the wizard and it should then import and build ~50 projects.
 
 Then run `ValkyrieROSAPISimulator.java` from Eclipse.
 
@@ -71,11 +93,11 @@ Then run `ValkyrieROSAPISimulator.java` from Eclipse.
 # Running Code
 If everything was installed and sourced properly, executing code can be accomplished using rosrun, i.e.
 ```bash
-rosrun [package_name] [node_name]
+$ rosrun [package_name] [node_name]
 ```
 To test everything out, try out one of the demos in the python_tutorials package, such as:
 ```bash
-rosrun numl_val_demo_tutorials valkyrie_demo
+$ rosrun numl_val_demo_tutorials valkyrie_demo
 ```
 
 ***
