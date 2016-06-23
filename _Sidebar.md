@@ -6,5 +6,5 @@
 * [[Other Helpful Links]]
 
 **Code Organization/Style**
-* [[Code Style Guide]]
 * [[Repository and Code Organization]]
+* [[Code Style Guide]]
