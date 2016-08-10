@@ -62,4 +62,13 @@ git rebase master
 # Pushing changes after rebase should be done with '-f' option.
 ```
 
+## Committing/Pushing
+
+For committing/pushing, act as usual:
+
+```bash
+git commit -am "MEANINGFUL YET SHORT COMMIT MESSAGE"
+git push
+```
+
 
