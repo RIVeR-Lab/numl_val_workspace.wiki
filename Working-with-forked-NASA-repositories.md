@@ -1,0 +1,63 @@
+> This page contains guidelines to work simultaneously with NASA original repositories, as well as RiVeR forked versions.
+
+# Working with Forked NASA Repositories
+
+As some of us need to frequently modify NASA API source codes, we now have our fork of all NASA repositories on RiVeR. To preserve consistency, everybody is discouraged from manipulation of existing NASA branches, rather, one should create his/her own branch for development. To be consistent with branch names, every branch name should start with `numl/`.
+
+## Initialization
+
+> ASSUMPTION: You have followed instructions [here](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Get-Valkyrie-Code) and have your own copy of the NASA codes.
+
+```bash
+cd ~/val_indigo/src
+
+# Adding the RiVeR remote as 'upstream'
+find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} git -C {} remote add upstream git@github.com:RIVeR-Lab/forked_{}.git
+
+# Fetch everything from 'upstream'
+find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} git -C {} fetch upstream
+
+# Configure pushing defaults
+find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} git -C {} config --local push.default tracking
+# --or--
+# git config --global push.default tracking
+```
+
+## Create a new branch and push it to RiVeR
+
+```bash
+git checkout -b <branch>
+git push upstream <branch>
+```
+
+## Pull an already existing branch on RiVeR
+
+```bash
+git checkout -b <branch> --track upstream/<branch>
+```
+
+Next times, it's enough to run:
+
+```bash
+git checkout <branch>
+git pull
+# git pull upstream
+```
+
+## Merging/Rebasing
+
+Let say your branch has been separated from master, and there are new features on the master that you need on your <branch>. Merging does the job:
+
+```bash
+git checkout <branch>
+git merge master
+```
+
+**NOT RECOMMENDED**: Only if you know what you are doing, you can also try `rebase` for a neater commit history:
+
+```bash
+git checkout <branch>
+git rebase master
+```
+
+
