@@ -2,7 +2,9 @@
 
 # Working with Forked NASA Repositories
 
-As some of us need to frequently modify NASA API source codes, we now have our fork of all NASA repositories on RiVeR. To preserve consistency, everybody is discouraged from manipulation of existing NASA branches, rather, one should create his/her own branch for development. To be consistent with branch names, every branch name should start with `numl/`.
+As some of us need to frequently modify NASA API source codes, we now have our fork of all NASA repositories on RiVeR. To preserve consistency, everybody is discouraged from manipulation of existing NASA branches, rather, one should create his/her own branch for development.
+
+**IMPORTANT CONVENTION**: To be consistent with branch names, every branch name should start with `numl/`.
 
 ## Initialization
 
@@ -41,7 +43,6 @@ Next times, it's enough to run:
 ```bash
 git checkout <branch>
 git pull
-# git pull upstream
 ```
 
 ## Merging/Rebasing
@@ -58,6 +59,7 @@ git merge master
 ```bash
 git checkout <branch>
 git rebase master
+# Pushing changes after rebase should be done with '-f' option.
 ```
 
 
