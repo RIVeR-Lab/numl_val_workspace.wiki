@@ -4,7 +4,9 @@
 
 As some of us need to frequently modify NASA API source codes, we now have our fork of all NASA repositories on RiVeR. To preserve consistency, everybody is discouraged from manipulation of existing NASA branches, rather, one should create his/her own branch for development.
 
-**IMPORTANT CONVENTION**: To be consistent with branch names, every branch name should start with `numl/`.
+**IMPORTANT CONVENTION #1**: To be consistent with branch names, every branch name should start with `numl/`.
+
+**IMPORTANT CONVENTION #2**: If you are developing a feature that needs changes on multiple repositories, use the **same branch name** on all of them.
 
 ## Initialization
 
