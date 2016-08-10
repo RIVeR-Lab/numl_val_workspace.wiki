@@ -27,7 +27,7 @@ find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} 
 
 ```bash
 git checkout -b <branch>
-git push upstream <branch>
+git push -u upstream <branch>
 ```
 
 ## Pull an already existing branch on RiVeR
