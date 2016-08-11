@@ -16,13 +16,13 @@ As some of us need to frequently modify NASA API source codes, we now have our f
 cd ~/val_indigo/src
 
 # Adding the RiVeR remote as 'upstream'
-find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} git -C {} remote add upstream git@github.com:RIVeR-Lab/forked_{}.git
+find * -maxdepth 0 -type d | xargs -t -I{} git -C {} remote add upstream git@github.com:RIVeR-Lab/forked_{}.git
 
 # Fetch everything from 'upstream'
-find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} git -C {} fetch upstream
+find * -maxdepth 0 -type d | xargs -t -I{} git -C {} fetch upstream
 
 # Configure pushing defaults
-find . -name ".git" -type d | sed 's/\/.git//' | sed 's/\.\///' | xargs -t -I{} git -C {} config --local push.default tracking
+find * -maxdepth 0 -type d | xargs -t -I{} git -C {} config --local push.default tracking
 # --or--
 # git config --global push.default tracking
 ```
