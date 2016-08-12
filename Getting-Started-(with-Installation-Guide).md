@@ -17,9 +17,9 @@ sudo usermod -a -G ros vanguard
 
 Also, when you get to the "Download Code" section, you are going to want the "Developer or Testbed Workspace".
 
-Okay with all of that in mind, follow the instructions located at [NASA-JSC-Robotics Wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Setup-Valkyrie-Developer-Environment).
+Okay with all of that in mind, follow Step 1 and Step 2 of the instructions located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Get-Valkyrie-Code).
 
-* Having problems? Make sure to check out the "Troubleshooting" section located [here](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Valkyrie-Source-Code) for common problems.
+* Having problems? Make sure to check out the "Troubleshooting" section located [here](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Valkyrie-Source-Code) for common problems.
 
 
 ## Install IHMC Software
@@ -81,14 +81,18 @@ $ roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 
 ## Running from Source Code
 
-To run the code from source, you'll need the Eclipse IDE for Java developers (many have been successfully running with Mars 2, but newer versions should work as well). The Mars 2 release can be found [here](http://www.eclipse.org/downloads/packages/release/Mars/2) though.
+To run the code from source, you'll need the Eclipse IDE for Java developers (many have been successfully running with Mars 2, but newer versions should work as well. Older version however, will not work). The Mars 2 release can be found [here](http://www.eclipse.org/downloads/packages/release/Mars/2) though.
 
 Next, open Eclipse and when prompted, set the `ihmc_eclipse_ws` as your workspace.
 Then go to `file -> import -> gradle -> gradle project`. The gradle wizard should appear and click through until you are asked for 'Project root directory', which you should set to the `ihmc-open-robotics-software` folder. Finish the wizard and it should then import and build ~50 projects.
 
-Then run `ValkyrieROSAPISimulator.java` from Eclipse.
+Next, run `NetworkParametersCreator.java` from Eclipse. You do not need to change any of the parameters just click save.
 
-* Note that it requires a `roscore` to already be running in the background before running the simulator. If you fail to do this, you will not have ROS topics.
+* Note: To find the java file simply hold down the `ctrl` + `shift` + `r` keys to pop up a search window.
+
+Finally, to get SCS running simply run `ValkyrieROSAPISimulator.java` from Eclipse.
+
+* Note: This requires a `roscore` to already be running in the background before starting the simulator. If you fail to do this, you will not have ROS topics.
 
 # Running Code
 If everything was installed and sourced properly, executing code can be accomplished using rosrun, i.e.
@@ -97,7 +101,7 @@ $ rosrun [package_name] [node_name]
 ```
 To test everything out, try out one of the demos in the python_tutorials package, such as:
 ```bash
-$ rosrun numl_val_demo_tutorials valkyrie_demo
+$ rosrun numl_val_demo_tutorials zero_arms
 ```
 
 ***
