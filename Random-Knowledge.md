@@ -6,3 +6,10 @@ For example, to fault the right arm J5, run the following command on Zelda:
 turboStream -c right_arm -n j5 config
 ```
 The joint should show up faulted on ui_builder and able to be manually rotated if desired.
+
+### Running SCS headless
+To run SCS headless, specify `-d` in the command line arguments for `ValkyrieROSAPISimulator.java`.
+
+To accomplish this in Eclipse, navigate to the `Run Configurations` for the `ValkyrieROSAPISimulator`and go to the `Arguments` tab (it's the second tab) and in the `Program Arguments` box enter in: -d.
+
+* Note: You'll need to run robot_description (`rosrun numl_val_bringup robot_description.launch`) to get the TF tree.
