@@ -1,8 +1,3 @@
-> See the following references for guideline on using `Markdown` for editing Wiki's: 
-> [ref#1](https://guides.github.com/features/mastering-markdown/), 
-> [ref#2](https://help.github.com/articles/basic-writing-and-formatting-syntax/), and
-> [ref#3](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
-
 # NUML Valkyrie Wiki Home Page
 
 Welcome!
