@@ -17,6 +17,8 @@ cd ~/val_indigo/src
 
 # Adding the RiVeR remote as 'upstream'
 find * -maxdepth 0 -type d | xargs -t -I{} git -C {} remote add upstream git@github.com:RIVeR-Lab/forked_{}.git
+# OR IF YOU PREFER HTTPS:
+find * -maxdepth 0 -type d | xargs -t -I{} git -C {} remote add upstream https://github.com/RIVeR-Lab/forked_{}.git
 
 # Fetch everything from 'upstream'
 find * -maxdepth 0 -type d | xargs -t -I{} git -C {} fetch upstream
