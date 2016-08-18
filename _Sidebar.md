@@ -16,7 +16,9 @@
 
 **Wiki `Markdown` Guide**
 * [Markdown, Basics](https://help.github.com/articles/basic-writing-and-formatting-syntax/)
+* [Learn Markdown in Y Minutes](https://learnxinyminutes.com/docs/markdown/)
 * [Markdown, Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+
 
 
 
