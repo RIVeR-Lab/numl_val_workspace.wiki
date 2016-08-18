@@ -4,7 +4,9 @@ So you want to get started with Valkyrie? Well great! The following will guide y
 ## Pre-requisites 
 You must have ROS Indigo installed (if you don't, the installation guide can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu)).
 
-Also, this guide assumes you are running Ubuntu 14.04.
+You also will need a [Github](https://github.com/) account, as well as, a [Gitlab](https://gitlab.com/) account that has access to NASA JSC Robotics Gitlab found [here](https://gitlab.com/groups/nasa-jsc-robotics).
+
+(Note: this guide assumes you are running Ubuntu 14.04.)
 
 ## Install NASA Valkyrie Code
 
@@ -15,15 +17,20 @@ sudo usermod -a -G sudo vanguard
 sudo usermod -a -G ros vanguard
 ```
 
-Also, when you get to the "Download Code" section, you are going to want the "Developer or Testbed Workspace".
+Also, when you get to the "Download Code" section, you want the "Developer or Testbed Workspace".
+* Note: Some have experienced issues with VCS import not fully working (i.e. VCS import hangs and never completes). If this occurs, <kbd>Ctrl</kbd>+<kbd>C</kbd> the command and you will have to individually pull the required repositories (i.e. any folder that is empty in `~/val_indigo/src` will need to be git cloned from it's respective repository on Gitlab).
 
 Okay with all of that in mind, follow Step 1 and Step 2 of the instructions located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Get-Valkyrie-Code).
 
-* Having problems? Make sure to check out the "Troubleshooting" section located [here](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Valkyrie-Source-Code) for common problems.
+* Having problems? Make sure to check out the "Troubleshooting" section located at the bottom of [this page](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Valkyrie-Source-Code) for common problems.
+
 
 
 ## Install IHMC Software
-Follow the instructions at [IHMC_Workspaces README](https://github.com/ihmcrobotics/ihmc_workspaces)
+Make sure you have an SSH key for your computer associated with your Github account. Directions for this can be found [here](https://help.github.com/articles/generating-an-ssh-key/).
+* Note: You should have already previously generated an SSH key from the NASA install directions, meaning you only need to add you SSH key to your Github account.
+
+Follow the instructions at [IHMC_Workspaces README](https://github.com/ihmcrobotics/ihmc_workspaces).
 
 Add to the end of your `.bashrc` **AFTER** the `.bash_nasa_val` stuff:
 
@@ -33,7 +40,7 @@ source ~/ihmc_catkin_ws/install/setup.bash
 
 
 ## Install NUML (Northeastern/UMass Lowell) Code
-Follow the instructions at [NUML_Val_Workspace README](https://github.com/RIVeR-Lab/numl_val_workspace)
+Follow the instructions at [NUML_Val_Workspace README](https://github.com/RIVeR-Lab/numl_val_workspace).
 
 Add to the end of your `.bashrc` **AFTER** the `.bash_nasa_val` stuff and `source ~/ihmc_catkin_ws/install/setup.bash`:
 
@@ -50,10 +57,10 @@ There are two ways to accomplish this, either running from the associated launch
 
 Create an Eclipse workspace directory and then download the source code:
 ```bash
-$ cd
-$ mkdir ihmc_eclipse_ws
-$ cd ihmc_eclipse_ws
-$ git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
+cd
+mkdir ihmc_eclipse_ws
+cd ihmc_eclipse_ws
+git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
 ```
 
 
@@ -65,18 +72,18 @@ Inside the file change the default value of the "use_local_build" to true (i.e. 
 
 Then export the ihmc source location in your .bashrc:
 ```bash
-$ echo 'export IHMC_SOURCE_LOCATION=~/ihmc_eclipse_ws/ihmc-open-robotics-software/' >> ~/.bashrc
+echo 'export IHMC_SOURCE_LOCATION=~/ihmc_eclipse_ws/ihmc-open-robotics-software/' >> ~/.bashrc
 ```
 
-Next, make the ihmc catkin workspace
+Next, make the IHMC catkin workspace:
 ```bash
-$ cd ihmc_catkin_ws
-$ catkin_make install
+cd ihmc_catkin_ws
+catkin_make install
 ```
 
 Finally, to run the simulator:
 ```bash
-$ roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
+roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 ```
 
 ## Running from Source Code
@@ -88,7 +95,7 @@ Then go to `file -> import -> gradle -> gradle project`. The gradle wizard shoul
 
 Next, run `NetworkParametersCreator.java` from Eclipse. You do not need to change any of the parameters just click save.
 
-* Note: To find the java file simply hold down the `ctrl` + `shift` + `r` keys to pop up a search window.
+* Note: To find the java file simply hold down <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> to pop up a search window.
 
 Finally, to get SCS running simply run `ValkyrieROSAPISimulator.java` from Eclipse.
 
@@ -97,11 +104,11 @@ Finally, to get SCS running simply run `ValkyrieROSAPISimulator.java` from Eclip
 # Running Code
 If everything was installed and sourced properly, executing code can be accomplished using rosrun, i.e.
 ```bash
-$ rosrun [package_name] [node_name]
+rosrun [package_name] [node_name]
 ```
 To test everything out, try out one of the demos in the python_tutorials package, such as:
 ```bash
-$ rosrun numl_val_demo_tutorials zero_arms
+rosrun numl_val_demo_tutorials zero_arms
 ```
 
 ***
