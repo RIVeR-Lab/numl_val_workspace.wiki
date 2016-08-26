@@ -52,9 +52,9 @@ J3| 0.0 | -0.8
 ###Torso:
 | |**High** | **Low** |
 | :----------- | :------: | ------------: |
-Roll (Twist)| 0.9 | -0.9
+Yaw (Twist)| 0.9 | -0.9
 Pitch (Lean Forward)| 1.0 | *-0.4*
-Yaw (Lean Sideways| *0.37* | *-0.37*
+Roll (Lean Sideways| *0.37* | *-0.37*
 This is relative to a stationary, simulation type world coordinate that faces straight forward.  It's not exactly relative to pelvis either because pelvis will move to help accommodate some torso positions.  I'm still not totally sure the best way to express joint limits on real robot other than saying that it's relative to the torso position the moment that you enter walking mode.
 
 ###Pelvis Height:
