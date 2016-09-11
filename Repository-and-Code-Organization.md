@@ -1,5 +1,5 @@
 # Repository Organization
-![](https://github.com/RIVeR-Lab/numl_val_workspace/blob/master/images/Valkyrie_Repository_Organization.png)
+![](https://github.com/RIVeR-Lab/numl_val_workspace/blob/master/images/Valkyrie%20Repository%20Organization.jpg)
 
 To install all the above repositories, follow the instructions found [here](https://github.com/RIVeR-Lab/numl_val_workspace).
 
