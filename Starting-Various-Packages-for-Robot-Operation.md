@@ -1,8 +1,8 @@
 # How to Start All Necessary Packages and Scripts #
 ### This is by no means done yet, Jon is still putting it together ###
-### This is sorta also functioning as my to-do list, so things marked with *//to-do* won't actually work yet ### 
+### This is sorta also functioning as my to-do list, so things marked with *//to-do* won't actually work yet
 
-### When not specified, the 
+### When not specified, the command runs on Odin
 $ ui_builder 
  > Run in it's own terminal on Odin.  For best operating practices, restart whenever smt_core restarts
 
