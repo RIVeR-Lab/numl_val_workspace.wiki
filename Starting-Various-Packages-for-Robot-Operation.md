@@ -21,7 +21,7 @@
 6. ui_builder -> Motor Power On
  > She should go purple, then blue, on her iron man chest light
 
-7. ui_builder -> Init Rotor Motors
+7. ui_builder -> Init Rotor Motors *//to-do try running this AFTER servoing, or not running at all*
  > Velin suggests that you move her arms and legs a bit before running this, so that it's a bit less violent
 
 8. Check for Faulted and Uninitialized Joints
