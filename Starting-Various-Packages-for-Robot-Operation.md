@@ -36,7 +36,7 @@
 11. link -> $ runROSNetworkProcessor
  > This starts alot of important stuff like pelvisHeightFixer *//to-do refactor this into numl_val_bringup* and numl_val_misc_rosjava_fixer
 
-*//to-do figure out how to start pelvisHeightFixer and rosjava fixer if ROSNetworkProcessor fails.  Probably not common at all but...*
+12. *//to-do figure out how to start pelvisHeightFixer and rosjava fixer if ROSNetworkProcessor fails.  Probably not common at all but...*
 
 12. $ roslaunch numl_val_bringup robot_description.launch
  > This is important, but I'm not totally sure why, I should probably find out *//to-do*
