@@ -1,4 +1,4 @@
-# How to Start All Necessary Packages and Scripts in 19 Easy Steps!#
+# How to Start All Necessary Packages and Scripts in 20 Easy Steps!#
 ### This is by no means done yet, Jon is still putting it together ###
 ### This is sorta also functioning as my to-do list, so things marked with *//to-do* won't actually work yet
 
