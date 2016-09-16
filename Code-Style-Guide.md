@@ -15,7 +15,7 @@ ROS Packages     | (repository_name)_under_scored | numl_val_demo_laser_viewer
 ROS Topics       | under_scored                   | laser_scan
 ROS Messages     | CamelCased                     | LaserScan.msg
 ROS Nodes        | under_scored                   | *should be the same name as the file name
-Files            | under_scored                   | running_hokuyo_laser(.cpp, .h, or, .py)
+Files            | under_scored                   | running_hokuyo_laser(.launch, .cpp, .h, or, .py)
 Classes          | CamelCased                     | HokuyoLaser
 Function/Methods | camelCased                     | processingLaserData
 Variables        | under_scored                   | current_laser_scan
