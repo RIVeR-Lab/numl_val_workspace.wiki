@@ -3,11 +3,11 @@
 **Getting Up and Running**
 * [[Learning the Basics]]
 * [[Getting Started (with Installation Guide)]]
-* [[Other Helpful Links]]
 
-**Code Organization/Style**
+**Project Organization**
 * [[Repository and Code Organization]]
 * [[Code Style Guide]]
+* [[Project Management (Working with ZenHub)]]
 
 **Advanced Topics**
 * [[Random Knowledge]]
