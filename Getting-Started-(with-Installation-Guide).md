@@ -1,29 +1,23 @@
 So you want to get started with Valkyrie? Well great! The following will guide you through the install of all the necessary code, how to run the Valkyrie simulator, and finally how to execute one of the sample codes.
 
 # Installation
-## Pre-requisites 
+## Pre-requisites
+(This guide assumes you are running Ubuntu 14.04)
+
 You must have ROS Indigo installed (if you don't, the installation guide can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu)).
 
-You also will need a [Github](https://github.com/) account, as well as, a [Gitlab](https://gitlab.com/) account that has access to NASA JSC Robotics Gitlab found [here](https://gitlab.com/groups/nasa-jsc-robotics).
-
-(Note: this guide assumes you are running Ubuntu 14.04.)
+You also will need a [Github](https://github.com/) account, as well as, a [Gitlab](https://gitlab.com/) account.
 
 ## Install NASA Valkyrie Code
 
-Before installing NASA's Valkyrie code, please note that you **DO NOT** need to install anything in the "NASA Debians" section so skip over it. You also **DO NOT** need to add the Vanguard user so you can skip the following commands located in the "Setup and User Groups" section:
-```bash
-sudo adduser vanguard
-sudo usermod -a -G sudo vanguard
-sudo usermod -a -G ros vanguard
-```
+Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-valkyrie-software).
 
-Also, when you get to the "Download Code" section, you want the "Developer or Testbed Workspace".
-* Note: Some have experienced issues with VCS import not fully working (i.e. VCS import hangs and never completes). If this occurs, <kbd>Ctrl</kbd>+<kbd>C</kbd> the command and you will have to individually pull the required repositories (i.e. any folder that is empty in `~/val_indigo/src` will need to be git cloned from it's respective repository on Gitlab).
+For Step 1, select the "Generic Developer" - [Install Full Developer Suite](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-developer-computer) and note that you will want to follow the instructions for "NEU Unit C"
 
-Okay with all of that in mind, follow Step 1 and Step 2 of the instructions located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Get-Valkyrie-Code).
+### Troubleshooting
+* **VCS Import** - Some have experienced issues with VCS import not fully working (i.e. VCS import hangs and never completes). If this occurs, <kbd>Ctrl</kbd>+<kbd>C</kbd> the command and you will have to individually pull the required repositories (i.e. any folder that is empty in `~/val_indigo/src` will need to be git cloned from it's respective repository on Gitlab).
 
-* Having problems? Make sure to check out the "Troubleshooting" section located at the bottom of [this page](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/Valkyrie-Source-Code) for common problems.
-
+* **Libcheese and Unity Control Error**- Just run this to fix `sudo apt-get install  libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0  xserver-xorg-input-all`
 
 
 ## Install IHMC Software
