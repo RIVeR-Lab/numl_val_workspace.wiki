@@ -6,7 +6,7 @@ So you want to get started with Valkyrie? Well great! The following will guide y
 
 You must have ROS Indigo installed (if you don't, the installation guide can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu)).
 
-You also will also need access to the RiVER lab Gitlab account...
+You also will also need access to the RIVeR lab Gitlab account...
 
 ## Install NASA Valkyrie Code
 
@@ -21,12 +21,9 @@ wget -O - http://packages.osrfoundation.org/gazebo.key | sudo apt-key add -
 ```
 
 ### 2. Pull NASA Debians
-```bash
-sudo sh -c 'echo "deb https://<USERNAME>:<API_KEY>@nasa-jsc-robotics.bintray.com/val-trusty trusty main" > /etc/apt/sources.list.d/nasa-trusty.list'
-sudo sh -c 'echo "deb https://<USERNAME>:<API_KEY>@nasa-jsc-robotics.bintray.com/val-trusty trusty thirdparty" > /etc/apt/sources.list.d/nasa-trusty-thirdparty.list'
-wget -O - https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
-```
-### 3. Generate and/or Add SSH keys to the RiVER Gitlab account
+Instructions found [here](https://github.com/RIVeR-Lab/numl_val_admin/blob/master/wiki%20page%20passwords/bintray.md).
+
+### 3. Generate and/or Add SSH keys to the RIVeR Gitlab account
 Instructions to come...
 
 ### 4. Install Valkyrie Software
