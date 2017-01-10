@@ -6,13 +6,33 @@ So you want to get started with Valkyrie? Well great! The following will guide y
 
 You must have ROS Indigo installed (if you don't, the installation guide can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu)).
 
-You also will need a [Github](https://github.com/) account, as well as, a [Gitlab](https://gitlab.com/) account.
+You also will also need access to the RiVER lab Gitlab account...
 
 ## Install NASA Valkyrie Code
 
-Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-valkyrie-software).
 
-For Step 1, select the "Generic Developer" - [Install Full Developer Suite](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-developer-computer) and note that you will want to follow the instructions for "NEU Unit C"
+### 1. Pull Debians from ROS and Gazebo
+```bash
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver hkp://pool.sks-keyservers.net --recv-key 0xB01FA116
+
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
+wget -O - http://packages.osrfoundation.org/gazebo.key | sudo apt-key add -
+```
+
+### 2. Pull NASA Debians
+```bash
+sudo sh -c 'echo "deb https://<USERNAME>:<API_KEY>@nasa-jsc-robotics.bintray.com/val-trusty trusty main" > /etc/apt/sources.list.d/nasa-trusty.list'
+sudo sh -c 'echo "deb https://<USERNAME>:<API_KEY>@nasa-jsc-robotics.bintray.com/val-trusty trusty thirdparty" > /etc/apt/sources.list.d/nasa-trusty-thirdparty.list'
+wget -O - https://bintray.com/user/downloadSubjectPublicKey?username=bintray | sudo apt-key add -
+```
+### 3. Generate and/or Add SSH keys to the RiVER Gitlab account
+Instructions to come...
+
+### 4. Install Valkyrie Software
+Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-developer-computer).
+* Note: Make sure to follow the instructions for "NEU Unit C"
+
 
 ### Troubleshooting
 * **VCS Import** - Some have experienced issues with VCS import not fully working (i.e. VCS import hangs and never completes). If this occurs, <kbd>Ctrl</kbd>+<kbd>C</kbd> the command and you will have to individually pull the required repositories (i.e. any folder that is empty in `~/val_indigo/src` will need to be git cloned from it's respective repository on Gitlab).
@@ -22,18 +42,27 @@ For Step 1, select the "Generic Developer" - [Install Full Developer Suite](http
 
 ## Install IHMC Software
 Make sure you have an SSH key for your computer associated with your Github account. Directions for this can be found [here](https://help.github.com/articles/generating-an-ssh-key/).
-* Note: You should have already previously generated an SSH key from the NASA install directions, meaning you only need to add you SSH key to your Github account.
-
-Follow the instructions at [IHMC_Workspaces README](https://github.com/ihmcrobotics/ihmc_workspaces).
-
-Add to the end of your `.bashrc` **AFTER** the `.bash_nasa_val` stuff:
 
 ```bash
-source ~/ihmc_catkin_ws/install/setup.bash
+git clone https://github.com/ihmcrobotics/ihmc_workspaces.git
+mkdir ihmc_catkin_ws
+cd ihmc_catkin_ws
+catkin config --init --mkdirs --install --cmake-args -DCMAKE_BUILD_TYPE=Release
+catkin config --extend ~/val_ws/install
+cd src
+vcs import < "$HOME"/ihmc_workspaces/catkin_workspaces/ihmc_valkyrie_developer_workspace.yaml
+cd ..
+rosdep update
+rosdep install --from-paths src -i -y
+catkin build -s
+source ~/.bashrc
 ```
 
 
 ## Install NUML (Northeastern/UMass Lowell) Code
+
+The following is old, new instructions to come...
+
 Follow the instructions at [NUML_Val_Workspace README](https://github.com/RIVeR-Lab/numl_val_workspace).
 
 Add to the end of your `.bashrc` **AFTER** the `.bash_nasa_val` stuff and `source ~/ihmc_catkin_ws/install/setup.bash`:
@@ -43,12 +72,22 @@ source ~/numl_catkin_ws/devel/setup.bash
 ```
 
 # Running the Simulator
-Gazebo is not yet supported, so you will need to use IHMC's in-house simulator called SCS.
+To simulate Valkyrie, you can either run from IHMC's in house simulator called SCS, or Gazebo.
 
-There are two ways to accomplish this, either running from the associated launch file or by running from the source code in Eclipse. Currently, for either method, you must first download the source code before being able to run the simulator with the current API.
+## Gazebo
+Instructions to come...
 
-## Downloading the Source Code
+## SCS
+To run SCS you can either use the binaries (easiest) or source code.
 
+### From Binaries
+```bash
+roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
+```
+
+### From Source Code
+
+#### Download Source Code
 Create an Eclipse workspace directory and then download the source code:
 ```bash
 cd
@@ -57,32 +96,20 @@ cd ihmc_eclipse_ws
 git clone https://github.com/ihmcrobotics/ihmc-open-robotics-software
 ```
 
+#### Running Source Code from Launch File
 
-## Running from Launch File
-
-Due to the new API change, before running from a launch file, you must change the launch file to run from the SCS source code.  
+First, edit the launch file to run from the SCS source code.  
 Navigate to `~/ihmc_catkin_ws/src/ihmc_valkyrie_ros/launch` and open up the file `ihmc_valkyrie_scs.launch`  
 Inside the file change the default value of the "use_local_build" to true (i.e. the line should read `<arg name="use_local_build" default="true" />`)
-
-Then export the ihmc source location in your .bashrc:
-```bash
-echo 'export IHMC_SOURCE_LOCATION=~/ihmc_eclipse_ws/ihmc-open-robotics-software/' >> ~/.bashrc
-```
-
-Next, make the IHMC catkin workspace:
-```bash
-cd ihmc_catkin_ws
-catkin_make install
-```
 
 Finally, to run the simulator:
 ```bash
 roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 ```
 
-## Running from Source Code
+#### Running Source Code from Eclipse
 
-To run the code from source, you'll need the Eclipse IDE for Java developers (many have been successfully running with Mars 2, but newer versions should work as well. Older version however, will not work). The Mars 2 release can be found [here](http://www.eclipse.org/downloads/packages/release/Mars/2) though.
+To run the code from source, you'll need the Eclipse IDE for Java developers (many have been successfully running with Mars 2, but newer versions should work as well. Older version however, will not work). The Mars 2 release can be found [here](http://www.eclipse.org/downloads/packages/release/Mars/2).
 
 Next, open Eclipse and when prompted, set the `ihmc_eclipse_ws` as your workspace.
 Then go to `file -> import -> gradle -> gradle project`. The gradle wizard should appear and click through until you are asked for 'Project root directory', which you should set to the `ihmc-open-robotics-software` folder. Finish the wizard and it should then import and build ~50 projects.
