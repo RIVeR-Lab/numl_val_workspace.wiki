@@ -24,7 +24,7 @@ wget -O - http://packages.osrfoundation.org/gazebo.key | sudo apt-key add -
 Instructions found [here](https://github.com/RIVeR-Lab/numl_val_admin/blob/master/wiki%20page%20passwords/bintray.md).
 
 ### 3. Generate and/or Add SSH keys to the RIVeR Gitlab account
-Instructions to come...
+Check if you have an existing SSH Key, if not generate one using the instructions found [here](https://gitlab.com/help/ssh/README).
 
 ### 4. Install Valkyrie Software
 Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-developer-computer).
