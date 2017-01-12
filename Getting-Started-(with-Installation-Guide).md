@@ -40,6 +40,7 @@ Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc
 ## Install IHMC Software
 Make sure you have an SSH key for your computer associated with your Github account. Directions for this can be found [here](https://help.github.com/articles/generating-an-ssh-key/).
 
+### Pull Down the Valkyrie Developer Workspace
 ```bash
 git clone https://github.com/ihmcrobotics/ihmc_workspaces.git
 mkdir ihmc_catkin_ws
@@ -55,18 +56,78 @@ catkin build -s
 source ~/.bashrc
 ```
 
+### Source the IHMC Workspace
+
+In the `~/.val_extras.d/` directory, create a new file named `20_ihmc_ws` and add the following contents.
+
+Contents of the `~/.val_extras.d/20_ihmc_ws` file:
+```bash
+#!/bin/bash
+
+# This workspace example is specific to a configuration with IHMC code.
+# Copy this file to the ~/.val_extras.d/ directory.
+# Please read ~/.val_extras.d/README.md for additional instructions.
+# This example assumes the empty SOURCE_EXTRAS file has been added to ~/.val_extras.d/SOURCE_EXTRAS.
+# This example assumes any desired workspace underlays have been created in the catkin_tools config.
+# This example assumes users are using the ros install space (no devel, no isolated).
+# Additional IHMC parameters can be found in the ~/.ihmc directory.
+
+# Java home export
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle/
+
+# Set the workspace path variable here
+export VAL_EXTRAS_WS=~/ihmc_ws
+
+# Source the VAL_EXTRAS_WS install workspace if it exists
+if [ -f $VAL_EXTRAS_WS/install/setup.bash ]; then
+  echo "Workspace: $VAL_EXTRAS_WS/install/setup.bash"
+  source $VAL_EXTRAS_WS/install/setup.bash
+else
+  # Source the $VAL_EXTRAS_WS src workspace otherwise
+  if [ -d $VAL_EXTRAS_WS/src ]; then
+    echo "Workspace: $VAL_EXTRAS_WS/src"
+    export ROS_PACKAGE_PATH=$VAL_EXTRAS_WS/src:$ROS_PACKAGE_PATH
+  fi
+fi
+```
+
+Next, add an empty file the `.val_extras.d` directory named `SOURCE_EXTRAS`.
+
 
 ## Install NUML (Northeastern/UMass Lowell) Code
 
-The following is old, new instructions to come...
-
 Follow the instructions at [NUML_Val_Workspace README](https://github.com/RIVeR-Lab/numl_val_workspace).
 
-Add to the end of your `.bashrc` **AFTER** the `.bash_nasa_val` stuff and `source ~/ihmc_catkin_ws/install/setup.bash`:
+Then, in the `~/.val_extras.d/` directory, create a new file named `numl_ws` and add the following contents.
 
+Contents of the `~/.val_extras.d/numl_ws` file:
 ```bash
-source ~/numl_catkin_ws/devel/setup.bash
+#!/bin/bash
+
+# This workspace example is a generic third-party configuration.
+# Copy this file to the ~/.val_extras.d/ directory.
+# Please read ~/.val_extras.d/README.md for additional instructions.
+# This example assumes the empty SOURCE_EXTRAS file has been added to ~/.val_extras.d/SOURCE_EXTRAS.
+# This example assumes any desired workspace underlays have been created in the catkin_tools config.
+# This example assumes users are using the ros install space (no devel, no isolated).
+
+# Set the workspace path variable here
+export VAL_EXTRAS_WS=~/numl_catkin_ws
+
+# Source the VAL_EXTRAS_WS install workspace if it exists
+if [ -f $VAL_EXTRAS_WS/install/setup.bash ]; then
+  echo "Workspace: $VAL_EXTRAS_WS/install/setup.bash"
+  source $VAL_EXTRAS_WS/install/setup.bash
+else
+  # Source the $VAL_EXTRAS_WS src workspace otherwise
+  if [ -d $VAL_EXTRAS_WS/src ]; then
+    echo "Workspace: $VAL_EXTRAS_WS/src"
+    export ROS_PACKAGE_PATH=$VAL_EXTRAS_WS/src:$ROS_PACKAGE_PATH
+  fi
+fi
+
 ```
+
 
 # Running the Simulator
 To simulate Valkyrie, you can either run from IHMC's in house simulator called SCS, or Gazebo.
