@@ -78,7 +78,7 @@ Contents of the `~/.val_extras.d/20_ihmc_ws` file:
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle/
 
 # Set the workspace path variable here
-export VAL_EXTRAS_WS=~/ihmc_ws
+export VAL_EXTRAS_WS=~/ihmc_catkin_ws
 
 # Source the VAL_EXTRAS_WS install workspace if it exists
 if [ -f $VAL_EXTRAS_WS/install/setup.bash ]; then
