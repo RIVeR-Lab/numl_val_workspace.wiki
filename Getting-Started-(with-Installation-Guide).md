@@ -36,7 +36,7 @@ Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc
 
 * **Libcheese and Unity Control Error**- Just run this to fix `sudo apt-get install  libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0  xserver-xorg-input-all`
 
-* **val_gazebo Build Failed** - If `val_gazebo` fails to build, make sure that the following are installed `sudo apt-get install libgazebo7 libgazebo7-dev gazebo7-common gazebo7-plugin-base`
+* **val_gazebo Build Failed** - If `val_gazebo` fails to build, make sure that the following packages are installed `sudo apt-get install libgazebo7 libgazebo7-dev gazebo7-common gazebo7-plugin-base`
 
 
 ## Install IHMC Software
