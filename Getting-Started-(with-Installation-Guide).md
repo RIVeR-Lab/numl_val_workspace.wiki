@@ -36,7 +36,8 @@ Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc
 
 * **Libcheese and Unity Control Error**- Just run this to fix `sudo apt-get install  libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0  xserver-xorg-input-all`
 
-* **val_gazebo Build Failed** - If `val_gazebo` fails to build, make sure that the following packages are installed `sudo apt-get install libgazebo7 libgazebo7-dev gazebo7-common gazebo7-plugin-base`
+* **rosdep Fail** - If the `rosdep install --from-paths src -i -y` command fails on the gazebo packages just go ahead and pull the following packages on your own
+`sudo apt-get install libgazebo7 libgazebo7-dev gazebo7-common gazebo7-plugin-base`
 
 
 ## Install IHMC Software
@@ -135,7 +136,28 @@ fi
 To simulate Valkyrie, you can either run from IHMC's in house simulator called SCS, or Gazebo.
 
 ## Gazebo
-Instructions to come...
+Experimental still, try at your own risk...
+
+First, download the Valkyrie Controller
+```bash
+wget -P $HOME/Downloads https://osrf-distributions.s3.amazonaws.com/srcsim/valkyrie_controller.0.8.2.tar.gz
+tar -xvf $HOME/Downloads/valkyrie_controller.tar.gz -C $HOME
+```
+
+If you do not already have the a `IHMCNetworkParameters.ini` file (located in $HOME/.ihmc) then download the file from here
+```bash
+curl https://raw.githubusercontent.com/ihmcrobotics/ihmc_ros_core/0.8.0/ihmc_ros_common/configurations/IHMCNetworkParametersTemplate.ini > ${HOME}/.ihmc/IHMCNetworkParameters.ini
+```
+
+Add IS_GAZEBO variable to .bashrc
+```bash
+echo 'export IS_GAZEBO=true' >> ~/.bashrc
+```
+And finally, to run Valkyrie in Gazebo
+```bash
+roslaunch numl_val_misc_gazebo valkyrie_gazebo.launch
+```
+
 
 ## SCS
 To run SCS you can either use the binaries (easiest) or source code.
@@ -146,6 +168,8 @@ roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 ```
 
 ### From Source Code
+
+First you must download the source code, then you can either run from a roslaunch file or using eclipse.
 
 #### Download Source Code
 Create an Eclipse workspace directory and then download the source code:
