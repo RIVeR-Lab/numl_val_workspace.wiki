@@ -6,8 +6,6 @@ So you want to get started with Valkyrie? Well great! The following will guide y
 
 You must have ROS Indigo installed (if you don't, the installation guide can be found [here](http://wiki.ros.org/indigo/Installation/Ubuntu)).
 
-You also will also need access to the RIVeR lab Gitlab account...
-
 ## Install NASA Valkyrie Code
 
 
@@ -24,7 +22,11 @@ wget -O - http://packages.osrfoundation.org/gazebo.key | sudo apt-key add -
 Instructions found [here](https://github.com/RIVeR-Lab/numl_val_admin/blob/master/wiki%20page%20passwords/bintray.md).
 
 ### 3. Generate and/or Add SSH keys to the RIVeR Gitlab account
-Check if you have an existing SSH Key, if not generate one using the instructions found [here](https://gitlab.com/help/ssh/README).
+If you already have a Gitlab account that has access to the NASA code then just ensure that you have an SSH key in order to download the NASA repositories.
+
+If you do not have a Gitlab account, then use the RIVeR Gitlab account (ask a Valkyrie lead for the account information).
+
+Instructions for generating and/or adding an SSH key can be found [here](https://gitlab.com/help/ssh/README).
 
 ### 4. Install Valkyrie Software
 Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc-robotics/valkyrie/wikis/install-developer-computer).
@@ -36,8 +38,7 @@ Follow the guide located at [NASA-JSC-Robotics Wiki](https://gitlab.com/nasa-jsc
 
 * **Libcheese and Unity Control Error**- Just run this to fix `sudo apt-get install  libglew-dev libcheese7 libcheese-gtk23 libclutter-gst-2.0-0 libcogl15 libclutter-gtk-1.0-0 libclutter-1.0-0  xserver-xorg-input-all`
 
-* **rosdep Fail** - If the `rosdep install --from-paths src -i -y` command fails on the gazebo packages just go ahead and pull the following packages on your own
-`sudo apt-get install libgazebo7 libgazebo7-dev gazebo7-common gazebo7-plugin-base`
+* **rosdep Fail** - If the `rosdep install --from-paths src -i -y` command fails on the gazebo packages just go ahead and pull the following packages on your own `sudo apt-get install libgazebo7 libgazebo7-dev gazebo7-common gazebo7-plugin-base`
 
 
 ## Install IHMC Software
@@ -76,7 +77,7 @@ Contents of the `~/.val_extras.d/20_ihmc_ws` file:
 # Additional IHMC parameters can be found in the ~/.ihmc directory.
 
 # Java home export
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle/
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/
 
 # Set the workspace path variable here
 export VAL_EXTRAS_WS=~/ihmc_catkin_ws
@@ -132,11 +133,14 @@ fi
 ```
 
 
+***
+
+
 # Running the Simulator
 To simulate Valkyrie, you can either run from IHMC's in house simulator called SCS, or Gazebo.
 
 ## Gazebo
-Experimental still, try at your own risk...
+> Experimental still, try at your own risk...
 
 First, download the Valkyrie Controller
 ```bash
@@ -144,12 +148,12 @@ wget -P $HOME/Downloads https://osrf-distributions.s3.amazonaws.com/srcsim/valky
 tar -xvf $HOME/Downloads/valkyrie_controller.tar.gz -C $HOME
 ```
 
-If you do not already have the a `IHMCNetworkParameters.ini` file (located in $HOME/.ihmc) then download the file from here
+If you do not already have the a `IHMCNetworkParameters.ini` file (located in `$HOME/.ihmc`) then download the file from here
 ```bash
 curl https://raw.githubusercontent.com/ihmcrobotics/ihmc_ros_core/0.8.0/ihmc_ros_common/configurations/IHMCNetworkParametersTemplate.ini > ${HOME}/.ihmc/IHMCNetworkParameters.ini
 ```
 
-Add IS_GAZEBO variable to .bashrc
+Add IS_GAZEBO variable to your `.bashrc`
 ```bash
 echo 'export IS_GAZEBO=true' >> ~/.bashrc
 ```
@@ -158,6 +162,30 @@ And finally, to run Valkyrie in Gazebo
 roslaunch numl_val_misc_gazebo valkyrie_gazebo.launch
 ```
 
+> To get the LiDAR working...(hopefully a temporary additional step...also, it could potential break other things...)
+Navigate to the ihmc_ros_common package and in the `robot_description_common.launch` change the file to have the following contents:
+
+```bash
+<launch>
+  <arg name="robot_name" default="" />
+  <arg name="model_file" default="" />
+
+  <param name="/$(arg robot_name)/robot_description" textfile="$(arg model_file)" />
+  
+  <param name="/ihmc_ros/robot_name" value="$(arg robot_name)" />
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+    <param name="use_gui" value="FALSE"/>
+    <rosparam param="/source_list">[/multisense/joint_states, /hardware_joint_states]</rosparam>
+  </node>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" >
+    <!-- remap from="joint_states" to="/ihmc_ros/$(arg robot_name)/output/joint_states" / -->
+    <remap from="robot_description" to="/$(arg robot_name)/robot_description" />
+  </node>
+</launch>
+```
+> Note that you'll need joint_state_publisher installed as well...`sudo apt-get install ros-indigo-joint-state-publisher`
 
 ## SCS
 To run SCS you can either use the binaries (easiest) or source code.
@@ -169,7 +197,9 @@ roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 
 ### From Source Code
 
-First you must download the source code, then you can either run from a roslaunch file or using eclipse.
+First you must download the source code, then you can either run from a roslaunch file or using Eclipse.
+
+You must also have OpenJDK 8 installed, instruction can be found [here](http://ubuntuhandbook.org/index.php/2015/01/install-openjdk-8-ubuntu-14-04-12-04-lts/).
 
 #### Download Source Code
 Create an Eclipse workspace directory and then download the source code:
@@ -205,6 +235,10 @@ Next, run `NetworkParametersCreator.java` from Eclipse. You do not need to chang
 Finally, to get SCS running simply run `ValkyrieROSAPISimulator.java` from Eclipse.
 
 * Note: This requires a `roscore` to already be running in the background before starting the simulator. If you fail to do this, you will not have ROS topics.
+
+
+***
+
 
 # Running Code
 If everything was installed and sourced properly, executing code can be accomplished using rosrun, i.e.
