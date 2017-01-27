@@ -76,8 +76,9 @@ Contents of the `~/.val_extras.d/20_ihmc_ws` file:
 # This example assumes users are using the ros install space (no devel, no isolated).
 # Additional IHMC parameters can be found in the ~/.ihmc directory.
 
-# Java home export
+# Java home and IHMC source location exports
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/
+export IHMC_SOURCE_LOCATION=~/ihmc_eclipse_ws/ihmc-open-robotics-software
 
 # Set the workspace path variable here
 export VAL_EXTRAS_WS=~/ihmc_catkin_ws
@@ -139,54 +140,6 @@ fi
 # Running the Simulator
 To simulate Valkyrie, you can either run from IHMC's in house simulator called SCS, or Gazebo.
 
-## Gazebo
-> Experimental still, try at your own risk...
-
-First, download the Valkyrie Controller
-```bash
-wget -P $HOME/Downloads https://osrf-distributions.s3.amazonaws.com/srcsim/valkyrie_controller.0.8.2.tar.gz
-tar -xvf $HOME/Downloads/valkyrie_controller.tar.gz -C $HOME
-```
-
-If you do not already have the a `IHMCNetworkParameters.ini` file (located in `$HOME/.ihmc`) then download the file from here
-```bash
-curl https://raw.githubusercontent.com/ihmcrobotics/ihmc_ros_core/0.8.0/ihmc_ros_common/configurations/IHMCNetworkParametersTemplate.ini > ${HOME}/.ihmc/IHMCNetworkParameters.ini
-```
-
-Add IS_GAZEBO variable to your `.bashrc`
-```bash
-echo 'export IS_GAZEBO=true' >> ~/.bashrc
-```
-And finally, to run Valkyrie in Gazebo
-```bash
-roslaunch numl_val_misc_gazebo valkyrie_gazebo.launch
-```
-
-> To get the LiDAR working...(hopefully a temporary additional step...also, it could potential break other things...)
-Navigate to the ihmc_ros_common package and in the `robot_description_common.launch` change the file to have the following contents:
-
-```bash
-<launch>
-  <arg name="robot_name" default="" />
-  <arg name="model_file" default="" />
-
-  <param name="/$(arg robot_name)/robot_description" textfile="$(arg model_file)" />
-  
-  <param name="/ihmc_ros/robot_name" value="$(arg robot_name)" />
-
-  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
-    <param name="use_gui" value="FALSE"/>
-    <rosparam param="/source_list">[/multisense/joint_states, /hardware_joint_states]</rosparam>
-  </node>
-
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" >
-    <!-- remap from="joint_states" to="/ihmc_ros/$(arg robot_name)/output/joint_states" / -->
-    <remap from="robot_description" to="/$(arg robot_name)/robot_description" />
-  </node>
-</launch>
-```
-> Note that you'll need joint_state_publisher installed as well...`sudo apt-get install ros-indigo-joint-state-publisher`
-
 ## SCS
 To run SCS you can either use the binaries (easiest) or source code.
 
@@ -235,6 +188,42 @@ Next, run `NetworkParametersCreator.java` from Eclipse. You do not need to chang
 Finally, to get SCS running simply run `ValkyrieROSAPISimulator.java` from Eclipse.
 
 * Note: This requires a `roscore` to already be running in the background before starting the simulator. If you fail to do this, you will not have ROS topics.
+
+
+## Gazebo
+> Experimental still, try at your own risk...
+
+First, go ahead and follow the instructions to download IHMC's source code, as explained [above]
+(https://github.com/RIVeR-Lab/numl_val_workspace/wiki/Getting-Started-(with-Installation-Guide)#from-source-code)) 
+
+Next, install srcsim into the the NASA workspace and then rebuild the workspace
+```bash
+cd ~/val_ws/src
+hg clone https://bitbucket.org/osrf/srcsim/
+cd ..
+catkin build -s
+```
+
+Then download the Valkyrie Controller
+```bash
+wget -P $HOME/Downloads https://osrf-distributions.s3.amazonaws.com/srcsim/valkyrie_controller.0.8.2.tar.gz
+tar -xvf $HOME/Downloads/valkyrie_controller.tar.gz -C $HOME/
+```
+
+If you do not already have a `IHMCNetworkParameters.ini` file (located in `$HOME/.ihmc`) then download the file from here
+```bash
+curl https://raw.githubusercontent.com/ihmcrobotics/ihmc_ros_core/0.8.0/ihmc_ros_common/configurations/IHMCNetworkParametersTemplate.ini > ${HOME}/.ihmc/IHMCNetworkParameters.ini
+```
+
+Add IS_GAZEBO variable to your `.bashrc`
+```bash
+echo 'export IS_GAZEBO=true' >> ~/.bashrc
+```
+And finally, to run Valkyrie in Gazebo
+```bash
+roslaunch numl_val_misc_gazebo valkyrie_gazebo.launch
+```
+
 
 
 ***
