@@ -77,7 +77,7 @@ Contents of the `~/.val_extras.d/20_ihmc_ws` file:
 # Additional IHMC parameters can be found in the ~/.ihmc directory.
 
 # Java home and IHMC source location exports
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle/
 export IHMC_SOURCE_LOCATION=~/ihmc_eclipse_ws/ihmc-open-robotics-software
 
 # Set the workspace path variable here
@@ -152,7 +152,7 @@ roslaunch ihmc_valkyrie_ros ihmc_valkyrie_scs.launch
 
 First you must download the source code, then you can either run from a roslaunch file or using Eclipse.
 
-You must also have OpenJDK 8 installed, instruction can be found [here](http://ubuntuhandbook.org/index.php/2015/01/install-openjdk-8-ubuntu-14-04-12-04-lts/).
+You must also have Oracle Java 8 installed, instruction can be found [here](http://ubuntuhandbook.org/index.php/2014/02/install-oracle-java-6-7-or-8-ubuntu-14-04/).
 
 #### Download Source Code
 Create an Eclipse workspace directory and then download the source code:
@@ -193,8 +193,7 @@ Finally, to get SCS running simply run `ValkyrieROSAPISimulator.java` from Eclip
 ## Gazebo
 > Experimental still, try at your own risk...
 
-First, go ahead and follow the instructions to download IHMC's source code, as explained [above]
-(https://github.com/RIVeR-Lab/numl_val_workspace/wiki/Getting-Started-(with-Installation-Guide)#from-source-code)) 
+First, go ahead and follow the instructions to download IHMC's source code, as explained [above](#from-source-code) 
 
 Next, install srcsim into the the NASA workspace and then rebuild the workspace
 ```bash
