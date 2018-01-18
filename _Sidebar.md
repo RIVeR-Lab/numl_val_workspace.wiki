@@ -3,7 +3,7 @@
 **Getting Up and Running**
 * [[Learning the Basics]]
 * [[Collaborator Install]]
-* [[Getting Started (with Installation Guide)]]
+* [[Full Installation and Simulator Guide]]
 
 **Project Organization**
 * [[Repository and Code Organization]]
