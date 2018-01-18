@@ -13,4 +13,8 @@ For all others, the install can be found here: [[Collaborator Install]].
 ### For RIVeR Lab Members
 For the easier install please see: [[Collaborator Install]].
 
-However, this install will not provide you with NASA source code, if you want/need NASA source code for your Valkyrie install, then please refer to: [[Getting Started (with Installation Guide)]].
+However, this install will not provide you with NASA source code, if you want/need NASA source code for your Valkyrie install, then please refer to: [[Full Installation and Simulator Guide]].
+
+## Writing Code
+#### For those of you on the NUML Valkyrie Repositories:
+Before writing any code, please check out our [[Repository and Code Organization]], as well as our [[Code Style Guide]].
