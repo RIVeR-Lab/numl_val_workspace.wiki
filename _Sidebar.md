@@ -2,6 +2,7 @@
 
 **Getting Up and Running**
 * [[Learning the Basics]]
+* [[Collaborator Install]]
 * [[Getting Started (with Installation Guide)]]
 
 **Project Organization**
@@ -12,7 +13,6 @@
 **Advanced Topics**
 * [[Random Knowledge]]
 * [[Joint Limits]]
-* [[Working with forked NASA repositories]]
 
 
 
