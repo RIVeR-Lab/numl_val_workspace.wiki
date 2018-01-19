@@ -70,7 +70,7 @@ mkdir -p ${HOME}/.ihmc; curl https://raw.githubusercontent.com/ihmcrobotics/ihmc
 ## Download the IHMC Controller
 ```
 wget -P $HOME/Downloads https://osrf-distributions.s3.amazonaws.com/srcsim/valkyrie_controller.0.8.2.tar.gz
-tar -xvf ~/Downloads/valkyrie_controller.tar.gz -C ~/
+tar -xvf ~/Downloads/valkyrie_controller.0.8.2.tar.gz -C ~/
 ```
 
 ## Download SRCSim code into a catkin workspace and configure the workspace
@@ -79,7 +79,7 @@ Instructions for creating a catkin workspace named `numl_catkin_ws`, feel free t
 mkdir -p numl_catkin_ws/src
 cd numl_catkin_ws
 catkin config --init --mkdirs
-catkin config --extend ~/ihmc_catkin_ws/devel
+catkin config --extend ~/ihmc_catkin_ws/install
 cd src
 hg clone https://bitbucket.org/osrf/srcsim/
 cd ..
