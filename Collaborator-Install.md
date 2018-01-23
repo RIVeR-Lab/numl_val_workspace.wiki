@@ -89,7 +89,7 @@ catkin build
 Make sure ROS and your catkin workspace are sourced.
 ```
 echo 'source /opt/ros/indigo/setup.bash' >> ~/.bashrc
-echo 'source /numl_catkin_ws/devel/setup.bash' >> ~/.bashrc
+echo 'source ~/numl_catkin_ws/devel/setup.bash' >> ~/.bashrc
 ```
 
 ## Other
