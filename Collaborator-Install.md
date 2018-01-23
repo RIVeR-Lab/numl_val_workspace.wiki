@@ -92,6 +92,14 @@ echo 'source /opt/ros/indigo/setup.bash' >> ~/.bashrc
 echo 'source ~/numl_catkin_ws/devel/setup.bash' >> ~/.bashrc
 ```
 
+## Download all the required Gazebo models
+```
+wget -P /tmp/ https://bitbucket.org/osrf/gazebo_models/get/default.tar.gz
+mkdir -p $HOME/.gazebo/models
+tar -xvf /tmp/default.tar.gz -C $HOME/.gazebo/models --strip 1
+rm /tmp/default.tar.gz
+```
+
 ## Other
 Set IS_GAZEBO variable to true.
 ```
