@@ -58,6 +58,7 @@ catkin config --init --mkdirs --install --cmake-args -DCMAKE_BUILD_TYPE=Release
 catkin config --extend /opt/nasa/indigo
 cd src
 vcs import < "$HOME"/ihmc_workspaces/catkin_workspaces/ihmc_valkyrie_developer_workspace.yaml
+vcs custom --args checkout 0.8.2
 cd ..
 catkin build -s
 source ~/.bashrc
