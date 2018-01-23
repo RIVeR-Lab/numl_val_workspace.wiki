@@ -15,3 +15,8 @@ To run SCS headless, specify `-d` in the command line arguments for `ValkyrieROS
 To accomplish this in Eclipse, navigate to the `Run Configurations` for the `ValkyrieROSAPISimulator`and go to the `Arguments` tab (it's the second tab) and in the `Program Arguments` box enter in: -d.
 
 * Note: You'll need to run robot_description (`rosrun numl_val_bringup robot_description.launch`) to get the TF tree.
+
+### Reset the Joint Effort
+On Link, navigate to `val_description` (located in `val_ws`) and do a `git reset --hard` then re-build the workspace.
+
+Also, on Link, navigate to `valkyrie` and in the `ValkyrieJointTorqueOffsets.xml` reset the appropriate offsets to 0.
